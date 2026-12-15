@@ -7,8 +7,8 @@ const card=page.getByTestId("event-card");
     //Sign in and open the Events page from Browse Events.
 await page.goto("https://eventhub.rahulshettyacademy.com/login");
 
-await page.getByPlaceholder('you@email.com').fill("jayaqa@gmail.com");
-await page.locator("[type='password']").fill("Welcome@123");
+await page.getByPlaceholder('you@email.com').fill("");
+await page.locator("[type='password']").fill("");
 await page.getByRole('button',{name:'Sign In'}).click();
 await page.getByText("Explore All Events").waitFor();
 await page.getByTestId("nav-events").click();

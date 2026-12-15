@@ -18,7 +18,7 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {name: 'chromium',use: { browserName:'chromium' }},
-     { name: 'firefox',use: { browserName:'firefox' }},
+    //  { name: 'firefox',use: { browserName:'firefox' }},
     ],
   //   }
     /* Test against mobile viewports. */

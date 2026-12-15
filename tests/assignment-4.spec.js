@@ -2,12 +2,6 @@ const {test,expect} = require('@playwright/test');
 
 test('assignment-4',async({page})=>{
 
-const loginEmail=process.env.EVENTHUB_EMAIL;
-const loginPassword=process.env.EVENTHUB_PASSWORD;
-if (!loginEmail || !loginPassword) {
-    throw new Error('Set EVENTHUB_EMAIL and EVENTHUB_PASSWORD to run this test.');
-}
-
 const eventLink=page.getByTestId("nav-events");
 const eventSearchBox=page.getByPlaceholder("Search events, venues…");
 const bookNowBT= page.getByText("Book Now");
@@ -18,8 +12,8 @@ const confirmBookingBT=page.getByRole('button',{name:'Confirm Booking'});
 
 //Sign in and create a first booking by filtering for Conference events in Hyderabad with search text World, selecting quantity 1, and completing checkout with deterministic customer details.
 await page.goto("https://eventhub.rahulshettyacademy.com");
-await page.getByPlaceholder("you@email.com").fill(loginEmail);
-await page.locator("#password").fill(loginPassword);
+await page.getByPlaceholder("you@email.com").fill("");
+await page.locator("#password").fill("");
 await page.locator("#login-btn").click();
 
 await eventLink.click();
