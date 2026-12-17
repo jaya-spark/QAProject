@@ -4,11 +4,10 @@ test('Assignment-5 ',async({page})=>{
 
 const mockEvents=[
 
-    {id:1, title:"Hyd tech confernce", category:'Conference', city:'Hyderabad', price:100, availableSeats:'120'},
+    {id:1, title:"Hyd tech confernce", category:'Conference', city:'Hyderabad', price:'100', availableSeats:'120'},
     {id:2, title:"Dilli festival ", category:'Festival', city:'Delhi', price:'600', availableSeats:'100'},
     {id:3, title:"mumbai concert", category:'Concert', city:'Mumbai', price:'100', availableSeats:'190'},
     {id:4, title:"Bangalore workshop  ", category:'workshop', city:'Bangalore', price:'800', availableSeats:'200'}
-
 
 ]
 
@@ -102,6 +101,19 @@ await expect(page.getByText('City').locator('xpath=following-sibling::p')).toHav
 const seatsText= await page.getByText('Available').locator('xpath=following-sibling::p').textContent();
 const seatCount=seatsText.split("/")[0].trim();
 expect(seatCount).toBe(storedEvent.availableSeats);
+
+//Confirm ticket quantity starts at 1, total equals the mock price for one ticket, then increase quantity to 2 and confirm the total becomes price × 2.
+
+await expect(page.locator("#ticket-count")).toHaveText('1');
+await expect(page.getByText("Total").locator("xpath=following-sibling::span")).toHaveText(`$${storedEvent.price}`);
+await page.getByRole('button',{name:'+'}).click();
+await expect(page.locator("#ticket-count")).toHaveText('2');
+await expect(page.getByText("Total").locator("xpath=following-sibling::span")).toHaveText(`$${storedEvent.price*2}`);
+
+page.pause();
+
+
+
 
 
 
